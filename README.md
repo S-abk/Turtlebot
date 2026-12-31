@@ -102,7 +102,6 @@ python3 gesture_node.py --ros-args -r /cmd_vel:=/<namespace>/cmd_vel
 ## Known limitations
 
 - `setup.py` is not usable yet. It refers to a `package.xml`, a launch file and a `main()` entry point that are not in the repository, so `colcon build` will not work. Run the node as a script as shown above.
-- Gesture labels: `gesture_node.py` compares lower-case names such as `closed_fist`, while the bundled model returns `Closed_Fist`, `Open_Palm`, `Pointing_Up`, `Victory` and `None`. If the terminal prints a gesture but nothing appears on `/cmd_vel`, change the label line to `gesture_label = result.gestures[0][0].category_name.lower()`.
 - The node sends a command only when a hand is in view. It sends no stop command when your hand leaves the frame or when you quit, so keep clear space around the robot.
 - Recognition needs good, even indoor lighting and a hand held still and in frame. The report notes misclassifications in poor lighting and with fast gestures.
 - Frame timestamps come from the camera driver. If MediaPipe reports that timestamps must increase, replace the timestamp in the script with `time.monotonic()` in milliseconds.
