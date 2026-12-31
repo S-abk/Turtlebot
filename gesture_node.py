@@ -44,7 +44,8 @@ class GestureControlNode(Node):
 # Callback function for gesture recognition results
 def print_gesture_result(result: GestureRecognizerResult, output_image: mp.Image, timestamp_ms: int):
     if result.gestures:
-        gesture_label = result.gestures[0][0].category_name
+        # The bundled model returns labels such as "Closed_Fist"; compare in lower case.
+        gesture_label = result.gestures[0][0].category_name.lower()
         print(f"Detected Gesture: {gesture_label}")
 
         # Map gestures to robot commands
